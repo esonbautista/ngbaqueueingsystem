@@ -1,0 +1,21 @@
+{
+  "name": "new-guide-badminton",
+  "version": "1.0.0",
+  "description": "NEW GUIDE BADMINTON ACADEMY Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.newguide.badminton",
+    "productName": "NEW GUIDE BADMINTON ACADEMY",
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

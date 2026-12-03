@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080A12">
+
+<title>NEW GUIDE Queuing System</title>
+
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div>
+
+        <h1><img class="official-brand-logo header-brand-logo" src="assets/new-guide-badminton-logo.png" alt=""> NEW GUIDE BADMINTON ACADEMY</h1>
+
+        <p>
+            Queue • Reservation • Courts • Dashboard • Payments • Game History
+        </p>
+
+    </div>
+
+    <div class="header-tools">
+        <strong><img class="official-brand-logo header-badge-logo" src="assets/new-guide-badminton-logo.png" alt=""> Badminton Management System</strong>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme"></button>
+    </div>
+
+</header>
+
+
+<!-- LEFT SIDEBAR NAVIGATION -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="sidebar-logo"><img class="official-brand-logo" src="assets/new-guide-badminton-logo.png" alt="NEW GUIDE Badminton Academy logo"></div>
+        <div>
+            <strong>NEW GUIDE</strong>
+            <span>Badminton Academy</span>
+        </div>
+    </div>
+
+    <div class="sidebar-menu-title">MAIN MENU</div>
+
+    <button id="queueNav" class="sidebar-nav active" onclick="showPage('queue')">
+        <span class="nav-icon"><i data-lucide="users"></i></span><span>Queue & Courts</span>
+    </button>
+
+    <button id="reservationNav" class="sidebar-nav" onclick="showPage('reservation')">
+        <span class="nav-icon"><i data-lucide="calendar-days"></i></span><span>Reservation</span>
+    </button>
+
+    <button id="dashboardNav" class="sidebar-nav" onclick="showPage('dashboard')">
+        <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span><span>Dashboard</span>
+    </button>
+
+    <button id="liveDisplayNav" class="sidebar-nav" onclick="showPage('liveDisplay')">
+        <span class="nav-icon"><i data-lucide="monitor-play"></i></span><span>LIVE DISPLAY</span>
+    </button>
+
+    <button id="paymentNav" class="sidebar-nav" onclick="showPage('payment')">
+        <span class="nav-icon"><i data-lucide="wallet"></i></span><span>Payments</span>
+    </button>
+
+    <button id="historyNav" class="sidebar-nav" onclick="showPage('history')">
+        <span class="nav-icon"><i data-lucide="history"></i></span><span>Game History</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="court-count">
+            <span class="nav-icon"><i data-lucide="grid-2x2"></i></span>
+            <div>
+                <strong id="courtCountLabel">1 COURT</strong>
+                <small>Badminton Courts</small>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+
+
+<!-- ================================================= -->
+<!-- QUEUE PAGE -->
+<!-- ================================================= -->
+
+<div id="queuePage" class="page active">
+
+<div class="container">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Players</h3>
+            <div class="number" id="totalPlayers">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Waiting Players</h3>
+            <div class="number" id="waitingPlayers">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Active Courts</h3>
+            <div class="number" id="activeCourts">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Games</h3>
+            <div class="number" id="totalGames">0</div>
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="user-plus"></i></span> Add Players</h2>
+
+        <p class="description">
+            Add players who want to play badminton.
+        </p>
+
+        <div class="add-player">
+
+            <input
+                type="text"
+                id="playerInput"
+                placeholder="Enter player name...">
+
+            <button
+                type="button"
+                class="btn-green"
+                onclick="addPlayer()">
+
+                <span class="button-icon"><i data-lucide="user-plus"></i></span> Add Player
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="target"></i></span> Select Players</h2>
+
+        <p class="description">
+            Select exactly 4 players.
+            Waiting players can be selected here. Reserved games are selected
+            as a complete group from the Reservation page.
+        </p>
+
+        <p style="margin-bottom:15px;">
+
+            <strong>Selected:</strong>
+
+            <span id="selectedCount">0</span> / 4
+
+        </p>
+
+
+        <div class="replacement-panel">
+
+            <strong><span class="inline-icon-wrap"><i data-lucide="rotate-ccw"></i></span> Player Change / Reservation Mode</strong>
+
+            <div
+                class="replacement-status"
+                id="replacementStatus">
+
+                While a game is playing, click a playing player to select them for the next reservation.
+                You can also select waiting players.
+
+            </div>
+
+            <div
+                class="selection-buttons"
+                style="margin-bottom:10px;">
+
+                <button
+                    type="button"
+                    class="btn-orange"
+                    id="replacementModeButton"
+                    onclick="toggleReplacementMode()">
+
+                    <span class="button-icon"><i data-lucide="rotate-ccw"></i></span> Replacement Mode: OFF
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-orange"
+                    id="replacePlayerButton"
+                    onclick="replaceSelectedPlayer()"
+                    disabled>
+
+                    <span class="button-icon"><i data-lucide="rotate-ccw"></i></span> Replace Player
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="playerList"
+            class="player-list">
+
+        </div>
+
+
+        <div class="selection-buttons">
+
+            <button
+                type="button"
+                class="btn-red"
+                onclick="removeSelectedPlayer()">
+
+                <span class="button-icon"><i data-lucide="trash-2"></i></span> Remove Player
+
+            </button>
+
+
+            <button
+                type="button"
+                class="btn-gray"
+                onclick="clearSelection()">
+
+                Clear Selection
+
+            </button>
+
+
+            <button
+                type="button"
+                class="btn-blue"
+                onclick="makeReservation()">
+
+                <span class="button-icon"><i data-lucide="calendar-days"></i></span> Make Reservation
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="grid-2x2"></i></span> Current Games</h2>
+
+        <p class="description">
+            Manage your badminton courts. Add more courts whenever needed.
+        </p>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:15px;">
+            <button type="button" class="btn-green" onclick="addCourt()">
+                <span class="button-icon"><i data-lucide="plus"></i></span> Add Court
+            </button>
+        </div>
+
+        <div
+            id="courts"
+            class="courts">
+
+        </div>
+
+    </div>
+
+
+    <div style="text-align:right;margin-bottom:30px;">
+
+        <button
+            type="button"
+            class="btn-red"
+            onclick="resetAll()">
+
+            <span class="button-icon"><i data-lucide="rotate-ccw"></i></span> Reset All
+
+        </button>
+
+    </div>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- RESERVATION PAGE -->
+<!-- ================================================= -->
+
+<div id="reservationPage" class="page">
+
+<div class="container">
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="calendar-days"></i></span> Reservation Queue</h2>
+
+        <p class="description">
+
+            Reservations are handled in first-come,
+            first-served order. Players may reserve their next game
+            while they are currently playing. The first group to reserve
+            will be moved to the next court that becomes available.
+
+        </p>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Reservations</h3>
+                <div class="number" id="totalReservations">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Reserved Players</h3>
+                <div class="number" id="reservedPlayers">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Courts</h3>
+                <div class="number" id="reservationAvailableCourts">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Courts</h3>
+                <div class="number" id="reservationActiveCourts">0</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="reservation-grid"
+        id="reservationCourts">
+
+    </div>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- DASHBOARD PAGE -->
+<!-- ================================================= -->
+
+<div id="dashboardPage" class="page">
+
+<div class="container">
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="layout-dashboard"></i></span> Player Games Dashboard</h2>
+
+        <p class="description">
+            View the total number of games played by every player.
+        </p>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Players</h3>
+                <div class="number" id="dashTotalPlayers">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Games</h3>
+                <div class="number" id="dashTotalGames">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Currently Playing</h3>
+                <div class="number" id="dashPlaying">0</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Reserved</h3>
+                <div class="number" id="dashReserved">0</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section rankings-section">
+
+        <div class="rankings-heading">
+            <div>
+                <h2><span class="section-title-icon"><i data-lucide="trophy"></i></span> PLAYER RANKINGS</h2>
+                <p class="description">
+                    Academy leaderboard based on successfully completed games.
+                </p>
+            </div>
+            <span class="rankings-live-label"><i data-lucide="chart-no-axes-column-increasing"></i> LIVE RANKINGS</span>
+        </div>
+
+        <h3 class="top-player-title"><i data-lucide="medal"></i> TOP 3 PLAYERS</h3>
+        <div id="topPlayers" class="top-player-grid" aria-label="Top three players"></div>
+
+        <div class="rankings-controls">
+            <label class="ranking-search">
+                <i data-lucide="search"></i>
+                <input
+                    type="search"
+                    id="rankingSearch"
+                    placeholder="Search ranked players..."
+                    aria-label="Search ranked players"
+                    oninput="renderPlayerRankings()">
+            </label>
+            <label class="ranking-sort-label" for="rankingSort">Sort leaderboard</label>
+            <select id="rankingSort" onchange="renderPlayerRankings()">
+                <option value="most">Most games played</option>
+                <option value="least">Least games played</option>
+            </select>
+            <button type="button" class="ranking-view-all" onclick="showAllRankedPlayers()">
+                <i data-lucide="list"></i> View all ranked players
+            </button>
+        </div>
+
+        <div class="table-container rankings-table-container">
+            <table class="rankings-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player Name</th>
+                        <th>Total Games Played</th>
+                        <th>Ranking Status</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="trophy"></i></span> Player Game Records</h2>
+
+        <p class="description">
+            Search for a player's name to view their game records.
+        </p>
+
+
+        <div class="dashboard-search">
+
+            <input
+                type="text"
+                id="playerSearch"
+                placeholder="Search player name..."
+                oninput="searchPlayers()">
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Games Played</th>
+                        <th>Status</th>
+                        <th>Court</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="dashboardTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<!-- ================================================= -->
+<!-- PUBLIC LIVE DISPLAY ACCESS -->
+<!-- ================================================= -->
+
+<div id="liveDisplayPage" class="page">
+
+<div class="container">
+
+    <div class="section public-display-access">
+        <h2><span class="section-title-icon"><i data-lucide="monitor-play"></i></span> LIVE DISPLAY</h2>
+        <p class="description">
+            Open the read-only scoreboard on another screen. For an in-browser preview, open it from this computer so it can receive same-browser updates.
+        </p>
+
+        <div class="public-display-actions">
+            <button type="button" class="btn-green" onclick="openPublicDisplay()">
+                <span class="button-icon"><i data-lucide="external-link"></i></span> OPEN PUBLIC DISPLAY
+            </button>
+            <button type="button" class="btn-blue" onclick="copyPublicDisplayLink()">
+                <span class="button-icon"><i data-lucide="copy"></i></span> COPY DISPLAY LINK
+            </button>
+        </div>
+
+        <label class="display-link-label" for="publicDisplayLink">Public display URL</label>
+        <input type="text" id="publicDisplayLink" class="display-link-input" readonly>
+        <p class="display-link-notice" id="displayLinkNotice">
+            LocalStorage and browser-to-browser messaging only sync this browser. To share live data across devices, host the site with a shared backend such as Firebase.
+        </p>
+        <div class="storage-status" id="displayLinkStatus" role="status" aria-live="polite"></div>
+    </div>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- PAYMENT PAGE -->
+<!-- ================================================= -->
+
+<div id="paymentPage" class="page">
+
+<div class="container">
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="wallet"></i></span> Player Payments</h2>
+
+        <p class="description">
+
+            Manage player payments based on the number of games
+            played plus the ₱100 player fee.
+
+        </p>
+
+
+        <div class="payment-info">
+
+            <div class="payment-box">
+
+                <h3>Rate Per Game</h3>
+
+                <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+                    <span style="font-size:18px;font-weight:750;color:var(--navy);">₱</span>
+                    <input
+                        type="number"
+                        id="paymentRateInput"
+                        min="0"
+                        step="0.01"
+                        value="30"
+                        aria-label="Rate per game"
+                        style="width:105px;flex:0 1 105px;padding:8px;font-size:17px;font-weight:750;"
+                    >
+                    <button type="button" class="btn-blue" onclick="updatePaymentRate()">
+                        Save Rate
+                    </button>
+                </div>
+                <small style="display:block;color:var(--slate-500);margin-top:7px;">
+                    Edit the amount charged per game.
+                </small>
+
+            </div>
+
+
+            <div class="payment-box">
+
+                <h3>Player Fee</h3>
+
+                <strong>₱100</strong>
+
+            </div>
+
+
+            <div class="payment-box">
+
+                <h3>Total Collected</h3>
+
+                <strong id="totalCollected">₱0</strong>
+
+            </div>
+
+
+            <div class="payment-box">
+
+                <h3>Total Unpaid</h3>
+
+                <strong id="totalUnpaid">₱0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE PAYMENT LIST -->
+
+        <div class="save-payment-box">
+
+            <h3><span class="section-title-icon small"><i data-lucide="save"></i></span> Save Payment Records</h3>
+
+            <p>
+                Save the current player payment list to your laptop.
+                The CSV file can be opened using Microsoft Excel.
+            </p>
+
+            <div class="save-buttons">
+
+                <button
+                    type="button"
+                    class="btn-green"
+                    onclick="savePaymentList()">
+
+                    <span class="button-icon"><i data-lucide="save"></i></span> Save Payment List
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn-blue"
+                    onclick="savePaymentListCSV()">
+
+                    <span class="button-icon"><i data-lucide="download"></i></span> Download CSV
+
+                </button>
+
+            </div>
+
+            <div
+                class="storage-status"
+                id="storageStatus">
+
+                <span class="inline-icon-wrap"><i data-lucide="check"></i></span> Data is automatically saved in this browser.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="receipt-text"></i></span> Payment Records</h2>
+
+        <p class="description">
+            Search for a player and update their payment status.
+        </p>
+
+
+        <div class="dashboard-search">
+
+            <input
+                type="text"
+                id="paymentSearch"
+                placeholder="Search player name..."
+                oninput="renderPayments()">
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Games Played</th>
+                        <th>Rate / Game</th>
+                        <th>Player Fee</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="paymentTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+<!-- ================================================= -->
+<!-- GAME HISTORY PAGE -->
+<!-- ================================================= -->
+
+<div id="historyPage" class="page">
+
+<div class="container">
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>Completed Games</h3>
+
+            <div
+                class="number"
+                id="historyTotalGames">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Latest Game</h3>
+
+            <div
+                class="number"
+                id="historyLatestGame">
+
+                -
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Courts Used</h3>
+
+            <div
+                class="number"
+                id="historyCourtsUsed">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Recent Games</h3>
+
+            <div
+                class="number"
+                id="historyRecentCount">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h2><span class="section-title-icon"><i data-lucide="history"></i></span> Game History / Recent Games</h2>
+
+        <p class="description">
+            View all completed games. The newest completed game appears first.
+        </p>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th class="history-action-header">Action</th>
+                        <th>#</th>
+                        <th>Game #</th>
+                        <th>Court</th>
+                        <th>Players</th>
+                        <th>Date</th>
+                        <th>Started</th>
+                        <th>Finished</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="historyTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<dialog class="history-delete-dialog" id="historyDeleteDialog" aria-labelledby="historyDeleteTitle">
+    <div class="history-delete-dialog-content">
+        <div class="history-delete-icon"><i data-lucide="trash-2"></i></div>
+        <div>
+            <h2 id="historyDeleteTitle">Delete game history record?</h2>
+            <p>Are you sure you want to delete this game history record? This action cannot be undone.</p>
+            <p class="history-delete-note">Only this record will be removed. Paid statuses and amounts already collected are preserved; completed game counts and history-based rankings are recalculated.</p>
+        </div>
+        <div class="history-delete-actions">
+            <button type="button" class="history-delete-cancel" id="cancelHistoryDelete">CANCEL</button>
+            <button type="button" class="history-delete-confirm" id="confirmHistoryDelete">DELETE</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="script.js"></script>
+<script>
+    if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons({ attrs: { class: 'lucide-icon' } });
+    }
+</script>
+
+</body>
+</html>

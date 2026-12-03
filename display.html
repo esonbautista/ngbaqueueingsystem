@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080A12">
+    <title>Live Display | NEW GUIDE BADMINTON ACADEMY</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="display.css">
+</head>
+<body>
+    <header class="display-header">
+        <div class="academy-brand">
+            <img class="official-brand-logo" src="assets/new-guide-badminton-logo.png" alt="NEW GUIDE Badminton Academy logo">
+            <div>
+                <h1 class="academy-name">NEW GUIDE BADMINTON ACADEMY</h1>
+            </div>
+        </div>
+
+        <div class="display-header-actions">
+            <div class="display-clock">
+                <time id="displayDate"></time>
+                <time id="displayTime" class="clock-time"></time>
+            </div>
+            <div class="live-pill"><span aria-hidden="true"></span> LIVE</div>
+            <button type="button" class="fullscreen-button" id="fullscreenButton">
+                <i data-lucide="maximize"></i><span>FULL SCREEN</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="display-main">
+        <div class="scoreboard-layout">
+            <section class="display-section ongoing-section" aria-labelledby="ongoingHeading">
+                <div class="section-heading">
+                    <div class="heading-mark"><i data-lucide="activity"></i></div>
+                    <div>
+                        <p class="eyebrow">COURT ACTIVITY</p>
+                        <h2 id="ongoingHeading">ONGOING GAMES</h2>
+                    </div>
+                    <span class="section-count" id="activeGameCount">0 ACTIVE</span>
+                </div>
+                <div class="ongoing-grid" id="ongoingGames" aria-live="polite"></div>
+            </section>
+
+            <aside class="next-panel" aria-labelledby="reservationQueueHeading">
+                <div class="next-panel-heading">
+                    <div class="heading-mark"><i data-lucide="list-ordered"></i></div>
+                    <div>
+                        <p class="eyebrow">FIRST-COME-FIRST-SERVED</p>
+                        <h2 id="reservationQueueHeading">RESERVATION QUEUE</h2>
+                    </div>
+                </div>
+                <div class="reservation-queue-container" id="reservationQueue" aria-live="polite"></div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="display-footer">
+        <section class="rankings-footer" aria-labelledby="rankingsHeading">
+            <div class="rankings-footer-heading">
+                <div class="heading-mark"><i data-lucide="trophy"></i></div>
+                <div>
+                    <p class="eyebrow">COMPLETED GAMES</p>
+                    <h2 id="rankingsHeading">TOP PLAYERS</h2>
+                </div>
+            </div>
+            <div class="top-player-grid" id="displayRankings" aria-live="polite"></div>
+        </section>
+        <button type="button" class="sound-activation-button" id="enableDisplaySound">
+            <i data-lucide="volume-2"></i> ENABLE SOUND
+        </button>
+        <details class="sound-settings" id="soundSettings">
+            <summary><i data-lucide="volume-2"></i><span>Sound settings</span><span class="sound-state-badge" id="soundSettingLabel">ON</span></summary>
+            <div class="sound-settings-panel">
+                <label class="sound-toggle-row" for="displaySoundToggle">
+                    <span>
+                        <strong>Sound effects</strong>
+                        <small>Reservations, court assignments, games, replacements, and finishes</small>
+                    </span>
+                    <input type="checkbox" id="displaySoundToggle" checked>
+                </label>
+                <div class="sound-volume-row">
+                    <label for="displaySoundVolume">Master</label>
+                    <input type="range" id="displaySoundVolume" min="0" max="100" value="65">
+                    <output id="displaySoundVolumeValue" for="displaySoundVolume">65%</output>
+                </div>
+                <div class="sound-effect-controls" id="soundEffectControls"></div>
+                <div class="sound-test-row">
+                    <label class="sound-test-select-label" for="displayTestSoundType">Test effect</label>
+                    <select id="displayTestSoundType">
+                        <option value="new-game">New game</option>
+                        <option value="next-players">Next players</option>
+                        <option value="court-assignment">Court assignment</option>
+                        <option value="player-replaced">Player replacement</option>
+                        <option value="game-completed">Game finish sound</option>
+                        <option value="reservation-called">Reservation called</option>
+                        <option value="reservation-added">New reservation</option>
+                        <option value="reservation-next">Next reservation</option>
+                    </select>
+                    <button type="button" class="sound-test-button" id="displayTestSound">
+                        <i data-lucide="play"></i> Test
+                    </button>
+                </div>
+                <div class="sound-footer-actions">
+                    <button type="button" class="sound-mute-button" id="displayMuteSound">Mute</button>
+                    <button type="button" class="sound-restore-button" id="restoreSoundDefaults">Restore defaults</button>
+                </div>
+                <p class="sound-status" id="displaySoundStatus" role="status" aria-live="polite"></p>
+            </div>
+        </details>
+        <div class="connection-state" id="connectionState" role="status" aria-live="polite">
+            <span class="connection-dot"></span>
+            WAITING FOR MANAGEMENT DATA
+        </div>
+        <div class="updated-label">LAST UPDATED <time id="lastUpdated">—</time></div>
+        <p>Read-only display · Cross-device updates require a shared backend.</p>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="display.js"></script>
+</body>
+</html>
